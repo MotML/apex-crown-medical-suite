@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: hsl(210, 25%, 98%);
+  --bg-surface: hsl(0, 0%, 100%);
+  --bg-subtle: hsl(210, 22%, 95%);
+  --bg-elevated: hsl(0, 0%, 100%);
+  --fg-primary: hsl(215, 32%, 12%);
+  --fg-secondary: hsl(215, 19%, 34%);
+  --fg-muted: hsl(215, 15%, 48%);
+  --border-subtle: hsl(214, 22%, 88%);
+  --border-strong: hsl(214, 20%, 76%);
+  --accent-primary: hsl(204, 82%, 34%);
+  --accent-soft: hsl(204, 75%, 94%);
+  --shield-bg: hsl(34, 92%, 95%);
+  --shield-fg: hsl(26, 82%, 28%);
+  --shield-border: hsl(34, 75%, 74%);
+  --danger-bg: hsl(354, 85%, 96%);
+  --danger-fg: hsl(352, 74%, 34%);
+  --success-bg: hsl(154, 65%, 94%);
+  --success-fg: hsl(156, 76%, 24%);
+  --mild-cr-bg: hsla(352, 86%, 88%, 0.65);
+  --mild-cr-fg: hsl(352, 78%, 26%);
+  --mild-am-bg: hsla(40, 94%, 84%, 0.7);
+  --mild-am-fg: hsl(30, 84%, 24%);
+  --mild-em-bg: hsla(152, 68%, 85%, 0.65);
+  --mild-em-fg: hsl(156, 80%, 20%);
+  --mild-bl-bg: hsla(202, 86%, 87%, 0.65);
+  --mild-bl-fg: hsl(204, 84%, 23%);
+}
+
+[data-theme="sepia"] {
+  --bg-canvas: hsl(38, 36%, 94%);
+  --bg-surface: hsl(39, 44%, 97%);
+  --bg-subtle: hsl(36, 30%, 90%);
+  --bg-elevated: hsl(40, 48%, 98%);
+  --fg-primary: hsl(28, 34%, 14%);
+  --fg-secondary: hsl(28, 22%, 32%);
+  --fg-muted: hsl(28, 16%, 46%);
+  --border-subtle: hsl(35, 24%, 82%);
+  --border-strong: hsl(34, 22%, 70%);
+  --accent-primary: hsl(198, 76%, 30%);
+  --accent-soft: hsl(198, 45%, 89%);
+  --shield-bg: hsl(34, 72%, 90%);
+  --shield-fg: hsl(24, 80%, 26%);
+  --shield-border: hsl(32, 58%, 68%);
+  --danger-bg: hsl(354, 65%, 92%);
+  --danger-fg: hsl(352, 72%, 32%);
+  --success-bg: hsl(152, 48%, 90%);
+  --success-fg: hsl(156, 72%, 22%);
+  --mild-cr-bg: hsla(352, 74%, 84%, 0.65);
+  --mild-cr-fg: hsl(352, 78%, 24%);
+  --mild-am-bg: hsla(40, 86%, 80%, 0.72);
+  --mild-am-fg: hsl(28, 84%, 22%);
+  --mild-em-bg: hsla(152, 54%, 82%, 0.65);
+  --mild-em-fg: hsl(156, 78%, 19%);
+  --mild-bl-bg: hsla(202, 72%, 84%, 0.65);
+  --mild-bl-fg: hsl(204, 82%, 22%);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: hsl(214, 28%, 9%);
+  --bg-surface: hsl(214, 25%, 13%);
+  --bg-subtle: hsl(214, 22%, 17%);
+  --bg-elevated: hsl(214, 24%, 16%);
+  --fg-primary: hsl(210, 26%, 94%);
+  --fg-secondary: hsl(212, 18%, 74%);
+  --fg-muted: hsl(213, 14%, 56%);
+  --border-subtle: hsl(214, 20%, 22%);
+  --border-strong: hsl(214, 18%, 31%);
+  --accent-primary: hsl(196, 82%, 62%);
+  --accent-soft: hsl(202, 54%, 20%);
+  --shield-bg: hsl(34, 48%, 17%);
+  --shield-fg: hsl(38, 88%, 78%);
+  --shield-border: hsl(35, 52%, 34%);
+  --danger-bg: hsl(354, 46%, 18%);
+  --danger-fg: hsl(354, 86%, 80%);
+  --success-bg: hsl(156, 44%, 16%);
+  --success-fg: hsl(154, 72%, 76%);
+  --mild-cr-bg: hsla(352, 65%, 30%, 0.55);
+  --mild-cr-fg: hsl(352, 90%, 86%);
+  --mild-am-bg: hsla(38, 72%, 28%, 0.55);
+  --mild-am-fg: hsl(42, 94%, 84%);
+  --mild-em-bg: hsla(154, 58%, 24%, 0.55);
+  --mild-em-fg: hsl(152, 84%, 83%);
+  --mild-bl-bg: hsla(200, 68%, 27%, 0.55);
+  --mild-bl-fg: hsl(198, 92%, 85%);
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono-med {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Inline 5-channel Mildliners with clone box-decoration */
+.mildliner {
+  display: inline;
+  padding: 0.06rem 0.34rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mild-cr {
+  background-color: var(--mild-cr-bg);
+  color: var(--mild-cr-fg);
+}
+.mild-am {
+  background-color: var(--mild-am-bg);
+  color: var(--mild-am-fg);
+}
+.mild-em {
+  background-color: var(--mild-em-bg);
+  color: var(--mild-em-fg);
+}
+.mild-bl {
+  background-color: var(--mild-bl-bg);
+  color: var(--mild-bl-fg);
+}
+
+.med-code-chip {
+  display: inline;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.86em;
+  font-weight: 600;
+  padding: 0.05rem 0.32rem;
+  border-radius: 0.25rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--fg-primary);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Active Recall Blur [B]: keep {{b:...}} anchor sharp while masking answer tokens */
+[data-exam-blur="true"] .blur-maskable {
+  filter: blur(5.5px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 140ms ease;
+}
+[data-exam-blur="true"] .blur-maskable:hover,
+[data-exam-blur="true"] .blur-maskable:focus,
+[data-exam-blur="true"] .blur-maskable[data-revealed="true"] {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ====================================================================
+   TRUE-METRIC A4 PRINT ENGINE (Zero transform:scale, Laser B&W Safe)
+   ==================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 11mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 8.5pt !important;
+    line-height: 1.38 !important;
+  }
+
+  html[data-print-density="dense"],
+  html[data-print-density="dense"] body {
+    font-size: 6.8pt !important;
+    line-height: 1.28 !important;
+  }
+
+  html[data-print-photos="hide"] .print-photo-frame {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-reveal {
+    display: block !important;
+  }
+
+  .blur-maskable {
+    filter: none !important;
+  }
+
+  .mildliner {
+    background: transparent !important;
+    color: #0f172a !important;
+    border: 0.6pt solid #334155 !important;
+  }
+
+  .med-code-chip {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 0.6pt solid #475569 !important;
+  }
+
+  /* Atomic sub-blocks only -- NEVER outer tall articles */
+  .print-atomic {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
